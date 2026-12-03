@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SugboDrive | Toyota Car Rental in Cebu</title>
+  <meta name="description" content="Rent a Toyota in Cebu for island adventures and family trips. Your ride, your Sugbo adventure.">
+
+  <!-- Fonts: Kanit (racing headline), Kaushan Script (brush accent), Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Kanit:ital,wght@1,700;1,800&family=Kaushan+Script&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+  <!-- ===== HERO: menu, headline, booking bar ===== -->
+  <header class="hero">
+    <div class="container">
+      <nav class="nav" aria-label="Main">
+        <a class="nav__logo" href="index.html" aria-label="SugboDrive home">
+          <img src="img/logo.png" alt="SugboDrive Car Rental">
+        </a>
+
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+
+        <ul class="nav__menu" id="nav-menu">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="units.html">Explore Rigs</a></li>
+          <li><a href="#destination">Your destination</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="aboutUs.html">About us</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+
+        <div class="nav__actions">
+          <button class="nav__contact" type="button" data-contact aria-label="Contact us" title="Contact us">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/><path d="M19 20c0 1.7-2 2.5-5 2.5h-2"/></svg>
+          </button>
+          <a class="btn nav__cta" href="units.html">Book a car</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="container hero__content">
+      <h1 class="headline">
+        <span class="headline__top">Your ride,</span>
+        <span class="headline__script">Your Sugbo</span>
+        <span class="headline__bottom">Adventure.</span>
+      </h1>
+      <p class="hero__text">Toyota rentals for island adventures and family trips, from city streets to the south and north roads of Cebu.</p>
+      <div class="hero__actions">
+        <a class="btn" href="units.html">See available units</a>
+        <a class="btn btn--ghost" href="#destination">Plan a trip</a>
+      </div>
+    </div>
+
+    <div class="container">
+      <form class="booking" action="units.html" method="get">
+        <div class="field">
+          <label for="pickup-place">Pick-up location</label>
+          <select id="pickup-place" name="place">
+            <option>Mactan-Cebu Airport</option>
+            <option>Cebu City</option>
+            <option>Mandaue</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pickup-date">Pick-up date</label>
+          <input type="date" id="pickup-date" name="pickup" required>
+        </div>
+        <div class="field">
+          <label for="return-date">Return date</label>
+          <input type="date" id="return-date" name="return" required>
+        </div>
+        <div class="field">
+          <label for="car-type">Car type</label>
+          <select id="car-type" name="type">
+            <option value="">Any Toyota</option>
+            <option>Hatchback</option>
+            <option>Sedan</option>
+            <option>MPV</option>
+            <option>SUV</option>
+            <option>Pickup</option>
+            <option>Van</option>
+          </select>
+        </div>
+        <button class="btn booking__submit" type="submit">Check availability</button>
+      </form>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== POPULAR CARS: cards are built by main.js from the list of cars ===== -->
+    <section class="section" id="popular" aria-labelledby="popular-title">
+      <div class="container">
+        <p class="section__eyebrow">Customer favorites</p>
+        <h2 class="section__title" id="popular-title">Most rented Toyotas</h2>
+        <p class="section__sub">The cars our customers book again and again for their Cebu trips.</p>
+
+        <div class="cards" id="popular-cars"></div>
+
+        <!-- Gutenberg: the call to action sits at the end of the section, bottom-right -->
+        <div class="section__cta">
+          <a class="btn btn--dark" href="units.html">See all available units <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+<!-- ===== DESTINATIONS ===== -->
+<section class="dest" id="destination">
+  <p class="dest-eyebrow">Made for Cebu</p>
+  <h2 class="dest-title">Your Destination</h2>
+  <p class="dest-intro">Pick a rig for the kind of trip you have in mind.</p>
+
+  <div class="dest-grid">
+
+    <div class="dest-item">
+      <a href="units.html#business" class="dest-card">
+        <h3 class="dest-name">City &amp; Business</h3>
+        <p class="dest-text">Meetings, airport pickups and Cebu City errands in a clean, comfortable ride.</p>
+        <span class="dest-link">Business Rigs →</span>
+      </a>
+      <div class="dest-fly">
+        <p class="dest-fly-label">Famous business stops</p>
+        <ul class="dest-stops">
+          <li><span class="dest-stop-name">Cebu IT Park</span><span class="dest-stop-loc">Lahug, Cebu City</span></li>
+          <li><span class="dest-stop-name">Ayala Center Cebu</span><span class="dest-stop-loc">Cebu Business Park</span></li>
+          <li><span class="dest-stop-name">Mactan-Cebu Airport</span><span class="dest-stop-loc">Lapu-Lapu City</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dest-item">
+      <a href="units.html#adventure" class="dest-card">
+        <h3 class="dest-name">Island Adventures</h3>
+        <p class="dest-text">Waterfalls, canyons and mountain roads need a ride that can handle them.</p>
+        <span class="dest-link">Adventure Rigs →</span>
+      </a>
+      <div class="dest-fly">
+        <p class="dest-fly-label">Famous adventure stops</p>
+        <ul class="dest-stops">
+          <li><span class="dest-stop-name">Kawasan Falls</span><span class="dest-stop-loc">Badian</span><span class="dest-stop-time">~3 hrs</span></li>
+          <li><span class="dest-stop-name">Osmeña Peak</span><span class="dest-stop-loc">Dalaguete</span><span class="dest-stop-time">~3 hrs</span></li>
+          <li><span class="dest-stop-name">Moalboal Sardine Run</span><span class="dest-stop-loc">Moalboal</span><span class="dest-stop-time">~2.5 hrs</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dest-item">
+      <a href="units.html#family" class="dest-card">
+        <h3 class="dest-name">Family Trips</h3>
+        <p class="dest-text">Roomy seats, space for luggage and a smooth ride for everyone.</p>
+        <span class="dest-link">Family Rigs →</span>
+      </a>
+      <div class="dest-fly">
+        <p class="dest-fly-label">Famous family stops</p>
+        <ul class="dest-stops">
+          <li><span class="dest-stop-name">Cebu Ocean Park</span><span class="dest-stop-loc">Cebu City</span></li>
+          <li><span class="dest-stop-name">Sirao Flower Garden</span><span class="dest-stop-loc">Busay</span></li>
+          <li><span class="dest-stop-name">Taoist Temple</span><span class="dest-stop-loc">Beverly Hills, Cebu City</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dest-item">
+      <a href="units.html#sentimental" class="dest-card">
+        <h3 class="dest-name">Sentimental Journeys</h3>
+        <p class="dest-text">Small trips with big meaning: a sunset drive, a hometown visit, a day with someone special.</p>
+        <span class="dest-link">Sentimental Rigs →</span>
+      </a>
+      <div class="dest-fly">
+        <p class="dest-fly-label">Famous sentimental stops</p>
+        <ul class="dest-stops">
+          <li><span class="dest-stop-name">Temple of Leah</span><span class="dest-stop-loc">Busay</span></li>
+          <li><span class="dest-stop-name">Tops Lookout</span><span class="dest-stop-loc">Busay</span></li>
+          <li><span class="dest-stop-name">Simala Shrine</span><span class="dest-stop-loc">Sibonga</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="spots-section"> 
+  <div class="spots-marquee" aria-label="Famous spots in Cebu">
+  <div class="spots-track">
+
+    <!-- SET 1 -->
+    <figure class="spot">
+      <img src="img/park.jfif" alt="Cebu IT Park">
+      <figcaption><span>Business</span>Cebu IT Park</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="img/falls.jfif" alt="Kawasan Falls">
+      <figcaption><span>Adventure</span>Kawasan Falls</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="img/garden.webp" alt="Sirao Garden">
+      <figcaption><span>Family</span>Sirao Garden</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="img/tops.webp" alt="Tops Lookout">
+      <figcaption><span>Sentimental</span>Tops Lookout</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="img/ayala.jfif" alt="Ayala Center Cebu">
+      <figcaption><span>Business</span>Ayala Center Cebu</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="img/peak.jfif" alt="Osmeña Peak">
+      <figcaption><span>Adventure</span>Osmeña Peak</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="img/temple.jfif" alt="Taoist Temple">
+      <figcaption><span>Family</span>Taoist Temple</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="img/shrine.jfif" alt="Lindogon Shrine">
+      <figcaption><span>Sentimental</span>Lindogon Shrine</figcaption>
+    </figure>
+
+    <!-- SET 2: exact copy of set 1 (makes the loop seamless) -->
+    <figure class="spot">
+      <img src="img/park.jfif" alt="Cebu IT Park">
+      <figcaption><span>Business</span>Cebu IT Park</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="img/falls.jfif" alt="Kawasan Falls">
+      <figcaption><span>Adventure</span>Kawasan Falls</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="img/garden.webp" alt="Sirao Garden">
+      <figcaption><span>Family</span>Sirao Garden</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="img/tops.webp" alt="Tops Lookout">
+      <figcaption><span>Sentimental</span>Tops Lookout</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="img/ayala.jfif" alt="Ayala Center Cebu">
+      <figcaption><span>Business</span>Ayala Center Cebu</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="img/peak.jfif" alt="Osmeña Peak">
+      <figcaption><span>Adventure</span>Osmeña Peak</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="img/temple.jfif" alt="Taoist Temple">
+      <figcaption><span>Family</span>Taoist Temple</figcaption>
+    </figure>
+    <figure class="spot">
+      <img src="img/shrine.jfif" alt="Lindogon Shrine">
+      <figcaption><span>Sentimental</span>Lindogon Shrine</figcaption>
+    </figure>
+
+  </div>
+</div>
+</section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <p class="section__eyebrow">How it works</p>
+        <h2 class="section__title" id="how-title">Booked in four steps.</h2>
+        <p class="section__sub">No long forms, no hidden steps.</p>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">1</span>
+            <h3 class="step__title">Choose dates</h3>
+            <p class="step__text">Tell us when and where you need the car.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">2</span>
+            <h3 class="step__title">Pick your Toyota</h3>
+            <p class="step__text">Compare cars by seats and trip type.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">3</span>
+            <h3 class="step__title">Confirm</h3>
+            <p class="step__text">Reserve online or message us.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">4</span>
+            <h3 class="step__title">Hit the road</h3>
+            <p class="step__text">Pick up and start exploring Cebu.</p>
+          </li>
+        </ol>
+
+        <div class="section__cta">
+          <a class="btn" href="units.html">Pick your Toyota <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+        <!-- ===== FAQ: the questions live in faq.js ===== -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="faq-bg" aria-hidden="true">
+  <span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span>
+  <span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span>
+</div>
+      <div class="container">
+        <p class="section__eyebrow">FAQ</p>
+        <h2 class="section__title" id="faq-title">Questions? Answered.</h2>
+        <p class="section__sub">The things people ask us most before they book.</p>
+
+        <div class="faq">
+          <div class="faq__list" id="faq-list"></div>
+
+          <aside class="faq__aside">
+            <span class="faq__aside-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/><path d="M19 20c0 1.7-2 2.5-5 2.5h-2"/></svg>
+            </span>
+            <h3 class="faq__aside-title">Still have questions?</h3>
+            <p class="faq__aside-text">Call or message us and we will help you out.</p>
+            <button class="btn" type="button" data-contact>Contact us</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CALL TO ACTION ===== -->
+    <section class="section section--cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta">
+          <h2 class="cta__title" id="cta-title">Ready to explore Sugbo?</h2>
+          <a class="btn btn--dark" href="units.html">Book your Toyota</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER / CONTACT: replace the [YOUR ...] placeholders ===== -->
+  <footer class="footer" id="site-footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div>
+          <a class="footer__logo" href="index.html" aria-label="SugboDrive home">
+            <img src="img/logo.png" alt="SugboDrive Car Rental">
+          </a>
+          <p class="footer__tagline">Toyota car rentals in Cebu, Philippines.</p>
+        </div>
+        <address class="footer__contact">
+          <span>[YOUR PHONE]</span>
+          <span>[YOUR EMAIL]</span>
+          <span>[YOUR ADDRESS]</span>
+        </address>
+      </div>
+      <p class="footer__copy">&copy; 2026 SugboDrive Car Rental. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===== UNIT WINDOW: shown when Reserve is clicked on a car. Its own Reserve button then opens the contact window (contact.js) ===== -->
+  <div class="modal" id="unit-modal" hidden>
+    <div class="unit" role="dialog" aria-modal="true" aria-labelledby="unit-name">
+      <button class="unit__close" type="button" id="unit-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="card__photo" id="unit-photo"></div>
+      <div class="unit__body">
+        <p class="unit__type" id="unit-type"></p>
+        <h2 class="unit__name" id="unit-name"></h2>
+        <dl class="unit__specs" id="unit-specs"></dl>
+        <div class="unit__footer">
+          <span class="unit__price" id="unit-price"></span>
+          <button class="btn" type="button" data-contact>Reserve</button>
+        </div>
+        <p class="unit__hint">Next, you will see our contact numbers to book this car.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONTACT WINDOW: opened by the headset button in the menu and by the Reserve buttons (contact.js). Numbers are at the top of contact.js ===== -->
+  <div class="modal" id="contact-modal" hidden>
+    <div class="talk" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+      <div class="talk__top">
+        <img class="talk__logo" src="img/logo.png" alt="SugboDrive Car Rental">
+        <button class="talk__close" type="button" id="contact-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="talk__road" aria-hidden="true"></div>
+
+      <div class="talk__body">
+        <h2 class="talk__title" id="contact-title">How can we help?</h2>
+        <p class="talk__sub">Choose a line to see its number.</p>
+
+        <!-- One tab per line, built by contact.js -->
+        <div class="lanes" role="tablist" aria-label="Contact lines" id="contact-tabs"></div>
+
+        <div role="tabpanel" id="contact-panel" aria-live="polite">
+          <p class="talk__desc" id="contact-desc"></p>
+
+          <!-- The number, shown on a license plate -->
+          <div class="plate-wrap">
+            <div class="plate">
+              <span class="plate__label">SugboDrive &bull; Cebu</span>
+              <span class="plate__number" id="contact-number"></span>
+            </div>
+          </div>
+
+          <p class="note">
+            <span class="note__icons" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 21 12z"/></svg>
+            </span>
+            <span><strong>Call or message</strong> this number from your phone. <span id="contact-tip"></span></span>
+          </p>
+
+          <button class="btn btn--quiet" type="button" id="contact-copy" aria-live="polite">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <span id="contact-copy-label">Copy number</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script src="contact.js"></script>
+  <script src="faq.js"></script>
+  <script src="effects.js"></script>
+</body>
+</html>
